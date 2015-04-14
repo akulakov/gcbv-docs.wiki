@@ -1,5 +1,5 @@
 Draft work for GCBV customization examples / docs
 
-[[example combined / customized GCBV-derived views]]
+[https://github.com/akulakov/gcbv-docs/blob/master/views.py](https://github.com/akulakov/gcbv-docs/blob/master/views.py)
 
 [[proposed doc additions on GCBV structure / customization]]

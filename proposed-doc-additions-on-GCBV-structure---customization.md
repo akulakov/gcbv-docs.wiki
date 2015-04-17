@@ -7,7 +7,7 @@ arguments. Therefore, you may choose to bypass some of the methods via get() and
 Another key method is get_context_data() because it sets up the view context and in some cases uses
 the attributes set up in get()/post().
 
-1. get_context_data() is a method present in the following mixins: SingleObjectMixin, MultipleObjectMixin and
+get_context_data() is a method present in the following mixins: SingleObjectMixin, MultipleObjectMixin and
 ContextMixin but NOT in FormMixin, because Form Views simply need to add an instance of the form to context,
 which can be easily done in the get() method, while SingleObjectMixin and MultipleObjectMixin have more
 complex context logic.

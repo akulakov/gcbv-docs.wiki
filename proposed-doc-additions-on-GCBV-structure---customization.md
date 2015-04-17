@@ -29,14 +29,15 @@ context for you.
 2. If you ever need to customize or combine GCBVs, it's important to understand the way get_context_data()
 methods work. Let's say we have this inheritance structure:
 
-class MyView(DetailView, ListView):
-    def get_context_data(self, **kwargs):
-        context = {'a':1, 'b':2}
-        context.update(kwargs)
-        return super(MyView, self).get_context_data(**context)
+    class MyView(DetailView, ListView):
+        def get_context_data(self, **kwargs):
+            context = {'a':1, 'b':2}
+            context.update(kwargs)
+            return super(MyView, self).get_context_data(**context)
 
-    def get(self, request, *args, **kwargs):
-        return self.render_to_response(self.get_context_data(a=5))
+        def get(self, request, *args, **kwargs):
+            return self.render_to_response(self.get_context_data(a=5))
+
 
 Note that after get_context_data() inserts its own values, it uses `kwargs` to update the context -- therefore,
 initial values take precedence. In this example, a will be equal to 5 in the context because it is set earlier
@@ -45,20 +46,25 @@ than get_context_data() call; b will be equal to 2 even if DetailView or ListVie
 3. Methods get()/post() and the attributes they set up: 
 
 self.object
-  DetailView and UpdateView: get() creates self.object - set to value returned by get_object() - which is the object being viewed / updated.
-  CreateView: get() and post() initialize self.object to None
-  UpdateView and CreateView: when form is valid, post() will set self.object to value returned by form.save().
+  * DetailView and UpdateView: get() creates self.object - set to value returned by get_object() - which is the object being viewed / updated.
+  
+  * CreateView: get() and post() initialize self.object to None
+  
+  * UpdateView and CreateView: when form is valid, post() will set self.object to value returned by form.save().
 
   self.object is required (i.e. will raise AttributeError if missing) in the following methods:
-    get_context_data(): used to add object to context
-    get_template_names(): used to look up template_name_field on the object or failing that to generate template name from object’s model name.
+
+    * get_context_data(): used to add object to context
+    * get_template_names(): used to look up template_name_field on the object or failing that to generate template name from object’s model name.
 
 self.object_list
-  ListView: get() - self.object_list is set to the value returned by get_queryset() - which is the list of objects to show;  
+
+  * ListView: get() - self.object_list is set to the value returned by get_queryset() - which is the list of objects to show;  
 
   self.object_list is required (i.e. will raise AttributeError if missing) in the following methods:
-    get_context_data(): used to add list of objects to context (optionally with pagination objects)
-    get_template_names(): used to generate template name from object’s model name.
+
+    * get_context_data(): used to add list of objects to context (optionally with pagination objects)
+    * get_template_names(): used to generate template name from object’s model name.
 
 
 4. Form processing flow:

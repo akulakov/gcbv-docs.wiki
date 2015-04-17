@@ -27,7 +27,7 @@ below. These classes can be used as drop-in replacements for respective GCBVs an
 context for you.
 
 If you ever need to customize or combine GCBVs, it's important to understand the way get_context_data()
-methods work. Let's say we have this inheritance structure::
+methods work. Let's say we have this inheritance structure:
 
     class MyView(DetailView, ListView):
         def get_context_data(self, **kwargs):
@@ -43,9 +43,11 @@ Note that after get_context_data() inserts its own values, it uses `kwargs` to u
 initial values take precedence. In this example, a will be equal to 5 in the context because it is set earlier
 than get_context_data() call; b will be equal to 2 even if DetailView or ListView set it to a different value.
 
-3. Methods get()/post() and the attributes they set up: 
+Methods get()/post() and the attributes they set up: 
+---
 
 self.object
+
   * DetailView and UpdateView: get() creates self.object - set to value returned by get_object() - which is the object being viewed / updated.
   
   * CreateView: get() and post() initialize self.object to None
@@ -54,8 +56,8 @@ self.object
 
   self.object is required (i.e. will raise AttributeError if missing) in the following methods:
 
-    * get_context_data(): used to add object to context
-    * get_template_names(): used to look up template_name_field on the object or failing that to generate template name from object’s model name.
+  * get_context_data(): used to add object to context
+  * get_template_names(): used to look up template_name_field on the object or failing that to generate template name from object’s model name.
 
 self.object_list
 
@@ -63,11 +65,12 @@ self.object_list
 
   self.object_list is required (i.e. will raise AttributeError if missing) in the following methods:
 
-    * get_context_data(): used to add list of objects to context (optionally with pagination objects)
-    * get_template_names(): used to generate template name from object’s model name.
+  * get_context_data(): used to add list of objects to context (optionally with pagination objects)
+  * get_template_names(): used to generate template name from object’s model name.
 
 
-4. Form processing flow:
+Form processing flow:
+---
 
 In get()/post(), Form object is created and added to context via argument.
 
@@ -77,7 +80,8 @@ In post(), form is validated and is sent to form_valid() or form_invalid().
 
 Note that form_valid() and form_invalid() actions are completely different: form_valid() processes bound form and redirects to ‘success url’, while form_invalid() action is similar to get() — it sets up context using get_context_data() and renders context to response with bound form in context to show the form errors.
     
-5. Combining Mixin and/or View GCBV classes.
+Combining Mixin and/or View GCBV classes
+---
 
 The most important difference from the POV of mixing is that Mixin classes do not provide get() and post() methods. If you wish to use get() or post() from one GCBV and other methods from another, you should use the View class from the former and Mixin from the latter, e.g. SingleObjectMixin and a ListView.
 

@@ -1,8 +1,14 @@
 When customizing or combining GCBVs, most methods may be overridden in a straightforward way.
 
+get() and post() methods
+---
+
 A few methods need special attention because of method interdependencies. Specifically, get()  and post()
 methods act as central control methods that set up attributes, call other methods and configure them through
 arguments. Therefore, you may choose to bypass some of the methods via get() and/or post().
+
+get_context_data() method
+---
 
 Another key method is get_context_data() because it sets up the view context and in some cases uses
 the attributes set up in get()/post().

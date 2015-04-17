@@ -26,8 +26,8 @@ You can accomplish this by creating a ContextFormMixin and related form processi
 below. These classes can be used as drop-in replacements for respective GCBVs and they'll take care of the
 context for you.
 
-2. If you ever need to customize or combine GCBVs, it's important to understand the way get_context_data()
-methods work. Let's say we have this inheritance structure:
+If you ever need to customize or combine GCBVs, it's important to understand the way get_context_data()
+methods work. Let's say we have this inheritance structure::
 
     class MyView(DetailView, ListView):
         def get_context_data(self, **kwargs):
